@@ -1,7 +1,6 @@
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
-#xset r rate 200 200
 
 # If not running interactively, don't do anything
 case $- in
@@ -117,9 +116,20 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export SHELL=/bin/bash
-export EDITOR=vim
-export DISPLAY=$(ip route|awk '/^default/{print $3}'):0.0
-export LIBGL_ALWAYS_INDIRECT=1
-set -o vi
 
+
+[ -z "$TMUX"  ] && { tmux attach || exec tmux new-session && exit;}
+
+set -o vi
+export EDITOR="nvim"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+. /usr/share/autojump/autojump.sh
+
+export PATH="$HOME/.local/bin:$PATH"
+export VCPKG_ROOT="$HOME/.local/vcpkg"
+export PATH=$VCPKG_ROOT:$PATH
+eval "$(direnv hook bash)"

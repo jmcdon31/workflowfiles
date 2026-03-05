@@ -1,0 +1,78 @@
+Host AtlasProxy
+    HostName 172.16.103.11
+    #HostName 172.16.103.128
+    User jmcdonald
+    Port 22
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    Compression yes
+
+Host T7
+    HostName 192.168.50.107
+    User root
+    Port 22
+    ProxyJump AtlasProxy
+    Compression yes
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    LocalForward 50051 127.0.0.1:50051
+
+Host T3
+    HostName 192.168.50.11
+    User root
+    Port 22
+    ProxyJump AtlasProxy
+    Compression yes
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    LocalForward 50051 127.0.0.1:50051
+
+Host T4
+    HostName 192.168.50.10
+    User root
+    Port 22
+    ProxyJump AtlasProxy
+    Compression yes
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    LocalForward 50051 127.0.0.1:50051
+
+Host LCTServer
+    HostName 172.16.105.62
+    User jmcdonald
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    Port 22
+    Compression yes
+
+Host FLAT
+    User jmcdonald
+    HostName 172.16.103.81
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    Port 22
+    Compression yes
+
+
+Host LCTBoard
+  HostName 10.0.0.2
+  User root
+  #RemoteForward 80 127.0.0.1:8080
+  LocalForward 8081 127.0.0.1:80
+  LocalForward 50051 127.0.0.1:50051
+  ProxyJump LCTServer
+
+Host HomeAtlasBeta
+    #T7
+    #HostName 192.168.1.239
+    #T2
+    #HostName 192.168.1.195
+    #T5
+    HostName 192.168.1.189
+    User root
+    Port 22
+    Compression yes
+    ForwardX11 yes
+    ForwardX11Trusted yes
+    LocalForward 50051 127.0.0.1:50051
+
